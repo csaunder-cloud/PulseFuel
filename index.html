@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PulseFuel — Track daily calories, protein, macros, vitamins, and minerals with an athletic, easy-to-use nutrition tracker." />
+  <title>PulseFuel — Calories, Macros &amp; Vitamins Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M36 12L18 36h13l-3 16 18-24H33l3-16z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">PulseFuel</span>
+            <span class="brand-tag">Macros &amp; Micros</span>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="nav-tabs desktop-nav" aria-label="Primary navigation">
+          <button class="nav-tab active" data-tab="today" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+            <span>Today</span>
+          </button>
+          <button class="nav-tab" data-tab="micros" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+            <span>Vitamins &amp; Micros</span>
+          </button>
+          <button class="nav-tab" data-tab="foods" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+            <span>Food Library</span>
+          </button>
+          <button class="nav-tab" data-tab="goals" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+            <span>Goals &amp; Trends</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="streak-pill" id="streakPill" title="Current logging streak">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13.5 2.1c.2 2.7-1.2 4.6-2.8 6.4-1.4 1.5-2.7 3-2.7 5.2 0 3.3 2.5 5.8 5.5 5.8 3.2 0 5.5-2.6 5.5-6.1 0-3.8-2.4-7.2-5.5-11.3zM12 22c-4.7 0-8.5-3.7-8.5-8.4 0-3.1 1.7-5.7 3.6-7.8 1.5-1.7 2.8-3.2 2.7-5.3 0-.5.6-.8 1-.4C16.2 4.8 20.5 9.8 20.5 14c0 4.6-3.7 8-8.5 8z"/></svg>
+            <span id="streakCount">0d streak</span>
+          </div>
+
+          <button class="btn btn-primary btn-sm" id="quickLogBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Log Food</span>
+          </button>
+
+          <button class="icon-btn" id="startTourBtn" type="button" aria-label="Start interactive tutorial" title="Show guided tour">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </button>
+
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Date Bar (visible on Today & Micros tabs) -->
+      <section class="date-bar" id="dateBar">
+        <div class="date-switcher">
+          <button class="icon-btn" id="prevDateBtn" type="button" aria-label="Previous day">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button class="date-pill" id="todayJumpBtn" type="button" title="Jump to today">
+            <span id="dateLabel">Today</span>
+            <span class="date-sub" id="dateSubLabel"></span>
+          </button>
+          <button class="icon-btn" id="nextDateBtn" type="button" aria-label="Next day">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="date-bar-right">
+          <span class="diet-badge" id="activeDietBadge">Plan: Athletic Recomp</span>
+          <button class="btn btn-ghost btn-sm" id="loadSampleBtn" type="button" title="Populate sample week to preview trends and micronutrients">
+            Try Sample Week
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 1: TODAY -->
+      <section class="tab-panel active" id="tab-today" aria-label="Today Dashboard">
+        <!-- Empty state welcome banner (auto-hidden once entries exist or dismissed) -->
+        <div class="welcome-banner" id="welcomeBanner" hidden>
+          <div class="welcome-copy">
+            <span class="badge-accent">Ready to fuel up</span>
+            <h1>Track calories, hit your protein, and cover your vitamins.</h1>
+            <p>Log your first meal in seconds, or load a sample week to explore macro rings, micronutrient tracking, and 7-day trends.</p>
+          </div>
+          <div class="welcome-actions">
+            <button class="btn btn-primary" id="welcomeLogBtn" type="button">+ Log First Meal</button>
+            <button class="btn btn-secondary" id="welcomeSampleBtn" type="button">Load Sample Week</button>
+          </div>
+        </div>
+
+        <!-- Top Hero Grid: Calorie Ring + Macros + Hydration/Activity -->
+        <div class="dashboard-grid">
+          <!-- Calorie Overview Card -->
+          <article class="card calorie-card">
+            <div class="card-header">
+              <div>
+                <h2>Daily Calories</h2>
+                <p class="muted" id="calorieGoalSubtitle">Target: 2,450 kcal</p>
+              </div>
+              <span class="status-chip" id="calorieStatusChip">On Track</span>
+            </div>
+
+            <div class="calorie-ring-layout">
+              <div class="ring-wrapper" id="calorieRingContainer">
+                <!-- SVG rendered dynamically -->
+              </div>
+              <div class="calorie-stats">
+                <div class="stat-row">
+                  <span class="stat-label">Consumed</span>
+                  <strong class="stat-val" id="statConsumed">0 kcal</strong>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Target</span>
+                  <strong class="stat-val" id="statTarget">2,450 kcal</strong>
+                </div>
+                <div class="stat-row">
+                  <span class="stat-label">Workout Burn</span>
+                  <div class="inline-burn-edit">
+                    <input type="number" id="burnedCaloriesInput" min="0" max="5000" step="10" aria-label="Workout calories burned" />
+                    <span class="muted">kcal</span>
+                  </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-row">
+                  <span class="stat-label">Net Intake</span>
+                  <strong class="stat-val accent-text" id="statNet">0 kcal</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Macros Card -->
+          <article class="card macros-card">
+            <div class="card-header">
+              <div>
+                <h2>Macronutrients</h2>
+                <p class="muted" id="macroSplitSummary">Protein · Carbs · Fat · Fiber</p>
+              </div>
+              <button class="btn btn-ghost btn-xs" id="editGoalsQuickBtn" type="button">Edit Targets</button>
+            </div>
+            <div class="macro-bars" id="macroBarsContainer">
+              <!-- Dynamic macro bars -->
+            </div>
+          </article>
+
+          <!-- Hydration & Micros Snapshot Card -->
+          <article class="card side-widgets-card">
+            <div class="hydration-box">
+              <div class="card-header">
+                <div>
+                  <h3>Hydration</h3>
+                  <p class="muted" id="waterSummaryText">0 / 90 oz</p>
+                </div>
+                <span class="water-pct" id="waterPctBadge">0%</span>
+              </div>
+              <div class="progress-track lg">
+                <div class="progress-fill water-fill" id="waterProgressBar" style="width: 0%"></div>
+              </div>
+              <div class="water-actions">
+                <button class="btn btn-secondary btn-xs" data-water="8" type="button">+8 oz Cup</button>
+                <button class="btn btn-secondary btn-xs" data-water="16" type="button">+16 oz Bottle</button>
+                <button class="btn btn-ghost btn-xs" data-water="-8" type="button">-8 oz</button>
+              </div>
+            </div>
+
+            <div class="micro-snapshot-box">
+              <div class="card-header">
+                <div>
+                  <h3>Key Vitamins &amp; Minerals</h3>
+                  <p class="muted" id="microSnapshotSubtitle">Daily micronutrient coverage</p>
+                </div>
+                <button class="btn btn-ghost btn-xs" id="viewAllMicrosBtn" type="button">Details →</button>
+              </div>
+              <div class="micro-mini-grid" id="microMiniGrid">
+                <!-- 4 key micros preview (Vit D, Vit C, Iron, Potassium) -->
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Quick Favorites Bar -->
+        <section class="card favorites-strip">
+          <div class="favorites-header">
+            <h3>Quick Re-Log Favorites</h3>
+            <span class="muted">1-tap add to a meal</span>
+          </div>
+          <div class="favorites-pills" id="favoritesStrip">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- Meals Log Section -->
+        <section class="meals-grid" id="mealsContainer">
+          <!-- 4 Meal Cards rendered dynamically -->
+        </section>
+      </section>
+
+      <!-- TAB 2: VITAMINS & MICROS -->
+      <section class="tab-panel" id="tab-micros" aria-label="Vitamins and Minerals">
+        <div class="micros-hero card">
+          <div class="micros-hero-left">
+            <span class="badge-accent">Micronutrient Intelligence</span>
+            <h2>Vitamins, Minerals &amp; Electrolytes</h2>
+            <p class="muted">Active training increases demand for B vitamins, Vitamin D, Iron, Magnesium, and Potassium. Tap any low nutrient to add a high-source food.</p>
+          </div>
+          <div class="micros-score-box">
+            <div class="score-circle" id="microScoreValue">0/10</div>
+            <div class="score-meta">
+              <strong>Nutrients ≥ 70% DV</strong>
+              <span class="muted" id="microScoreNote">Log meals to track coverage</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="micro-filter-bar">
+          <div class="chip-group" id="microGroupFilter">
+            <button class="chip active" data-group="all" type="button">All (11)</button>
+            <button class="chip" data-group="vitamins" type="button">Vitamins (5)</button>
+            <button class="chip" data-group="minerals" type="button">Minerals &amp; Electrolytes (6)</button>
+            <button class="chip" data-group="low" type="button">Needs Boost (&lt;60%)</button>
+          </div>
+        </div>
+
+        <div class="micros-grid" id="microsDetailGrid">
+          <!-- Dynamic micronutrient cards -->
+        </div>
+      </section>
+
+      <!-- TAB 3: FOOD LIBRARY -->
+      <section class="tab-panel" id="tab-foods" aria-label="Food Library">
+        <div class="library-header card">
+          <div>
+            <h2>Food Library</h2>
+            <p class="muted">Browse 115+ everyday foods &amp; specific cooking ingredients with full macro + vitamin profiles, or create your own custom meals.</p>
+          </div>
+          <button class="btn btn-primary" id="openCustomFoodBtn" type="button">
+            + Create Custom Food
+          </button>
+        </div>
+
+        <div class="library-controls card">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="foodLibrarySearch" placeholder="Search chicken, oats, salmon, protein shake, vegan..." aria-label="Search food library" />
+          </div>
+          <div class="chip-group" id="foodCategoryChips">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="food-cards-grid" id="foodLibraryGrid">
+          <!-- Dynamic food cards -->
+        </div>
+      </section>
+
+      <!-- TAB 4: GOALS & TRENDS -->
+      <section class="tab-panel" id="tab-goals" aria-label="Goals and Trends">
+        <div class="goals-layout">
+          <!-- 7-Day Trends -->
+          <article class="card trends-card">
+            <div class="card-header">
+              <div>
+                <h2>7-Day Consistency &amp; Trends</h2>
+                <p class="muted">Daily calorie intake vs. target and protein consistency over the last 7 days</p>
+              </div>
+              <div class="trend-summary-pills" id="trendSummaryPills"></div>
+            </div>
+            <div class="chart-container" id="weeklyChartContainer">
+              <!-- Dynamic SVG Chart -->
+            </div>
+          </article>
+
+          <!-- Diet Presets -->
+          <article class="card presets-card">
+            <div class="card-header">
+              <div>
+                <h2>Choose Your Diet &amp; Fitness Focus</h2>
+                <p class="muted">Pick a goal preset to automatically balance protein, carbs, fats, and fiber</p>
+              </div>
+            </div>
+            <div class="presets-grid" id="dietPresetsGrid">
+              <!-- Dynamic diet preset cards -->
+            </div>
+          </article>
+
+          <!-- BMR / TDEE Calculator + Custom Target Editor -->
+          <div class="goals-two-col">
+            <article class="card calculator-card">
+              <div class="card-header">
+                <div>
+                  <h2>Smart Calorie &amp; Macro Calculator</h2>
+                  <p class="muted">Estimate your maintenance burn (TDEE) and apply your chosen diet preset</p>
+                </div>
+              </div>
+              <form id="tdeeForm" class="form-grid">
+                <div class="field">
+                  <label for="calcSex">Sex</label>
+                  <select id="calcSex">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="calcAge">Age</label>
+                  <input type="number" id="calcAge" min="14" max="90" required />
+                </div>
+                <div class="field">
+                  <label for="calcWeight">Weight (lbs)</label>
+                  <input type="number" id="calcWeight" min="70" max="500" required />
+                </div>
+                <div class="field">
+                  <label for="calcHeight">Height (inches)</label>
+                  <input type="number" id="calcHeight" min="48" max="90" required />
+                </div>
+                <div class="field field-full">
+                  <label for="calcActivity">Weekly Activity Level</label>
+                  <select id="calcActivity">
+                    <option value="1.2">Sedentary (desk/study, minimal exercise)</option>
+                    <option value="1.375">Lightly Active (walking campus + 1–2 workouts/wk)</option>
+                    <option value="1.55">Moderately Active (3–4 gym/run sessions/wk)</option>
+                    <option value="1.725">Very Active (5–6 intense workouts or intramurals/wk)</option>
+                    <option value="1.9">Athlete (daily two-a-days / varsity training)</option>
+                  </select>
+                </div>
+                <div class="calc-result-banner field-full" id="calcPreviewBanner">
+                  <!-- Live BMR/TDEE preview -->
+                </div>
+                <div class="field-full">
+                  <button class="btn btn-primary btn-block" type="submit">Calculate &amp; Apply Targets</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card manual-goals-card">
+              <div class="card-header">
+                <div>
+                  <h2>Daily Target Overrides</h2>
+                  <p class="muted">Fine-tune exact calorie, macro, fiber, and water targets anytime</p>
+                </div>
+              </div>
+              <form id="manualGoalsForm" class="form-grid">
+                <div class="field">
+                  <label for="goalCalories">Calories (kcal)</label>
+                  <input type="number" id="goalCalories" min="1000" max="8000" step="10" required />
+                </div>
+                <div class="field">
+                  <label for="goalProtein">Protein (g)</label>
+                  <input type="number" id="goalProtein" min="20" max="500" step="1" required />
+                </div>
+                <div class="field">
+                  <label for="goalCarbs">Carbs (g)</label>
+                  <input type="number" id="goalCarbs" min="10" max="900" step="1" required />
+                </div>
+                <div class="field">
+                  <label for="goalFat">Fat (g)</label>
+                  <input type="number" id="goalFat" min="15" max="350" step="1" required />
+                </div>
+                <div class="field">
+                  <label for="goalFiber">Fiber (g)</label>
+                  <input type="number" id="goalFiber" min="10" max="100" step="1" required />
+                </div>
+                <div class="field">
+                  <label for="goalWater">Water (oz)</label>
+                  <input type="number" id="goalWater" min="24" max="250" step="4" required />
+                </div>
+                <div class="field-full">
+                  <button class="btn btn-secondary btn-block" type="submit">Save Custom Targets</button>
+                </div>
+              </form>
+
+              <div class="data-tools">
+                <h3>Data &amp; Backup (Stored Locally)</h3>
+                <p class="muted">Everything stays private in your browser. Export or import anytime.</p>
+                <div class="data-tools-actions">
+                  <button class="btn btn-secondary btn-sm" id="exportDataBtn" type="button">Export JSON</button>
+                  <label class="btn btn-secondary btn-sm file-btn">
+                    Import JSON
+                    <input type="file" id="importDataInput" accept="application/json" hidden />
+                  </label>
+                  <button class="btn btn-ghost btn-sm danger-text" id="resetDataBtn" type="button">Reset All</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-btn active" data-tab="today" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg>
+        <span>Today</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="micros" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+        <span>Vitamins</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="foods" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+        <span>Foods</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="goals" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+        <span>Goals</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: Log Food -->
+  <div class="modal-backdrop" id="logFoodModal" hidden role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="logModalTitle">Log Food</h2>
+        <button class="icon-btn" data-close-modal="logFoodModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-step-row">
+          <div class="field">
+            <label for="modalMealSelect">Meal</label>
+            <select id="modalMealSelect">
+              <option value="breakfast">Breakfast</option>
+              <option value="lunch">Lunch</option>
+              <option value="dinner">Dinner</option>
+              <option value="snacks">Snacks &amp; Shakes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modalServingsInput">Servings</label>
+            <div class="servings-input-group">
+              <input type="number" id="modalServingsInput" value="1" min="0.1" max="20" step="0.25" />
+              <div class="serving-quick-btns">
+                <button type="button" class="chip-mini" data-serving="0.5">0.5x</button>
+                <button type="button" class="chip-mini active" data-serving="1">1x</button>
+                <button type="button" class="chip-mini" data-serving="1.5">1.5x</button>
+                <button type="button" class="chip-mini" data-serving="2">2x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-input-wrap modal-search">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="modalFoodSearch" placeholder="Search food to log..." aria-label="Search food to log" />
+        </div>
+
+        <div class="modal-food-list" id="modalFoodList">
+          <!-- Selectable food items -->
+        </div>
+
+        <div class="modal-preview-box" id="modalPreviewBox">
+          <!-- Selected food macro & vitamin preview -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="switchToCustomFoodBtn" type="button">+ Create Custom Food</button>
+        <div class="modal-footer-right">
+          <button class="btn btn-secondary" data-close-modal="logFoodModal" type="button">Cancel</button>
+          <button class="btn btn-primary" id="confirmLogFoodBtn" type="button">Add to Log</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Create Custom Food -->
+  <div class="modal-backdrop" id="customFoodModal" hidden role="dialog" aria-modal="true" aria-labelledby="customFoodTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h2 id="customFoodTitle">Create Custom Food</h2>
+        <button class="icon-btn" data-close-modal="customFoodModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="customFoodForm" class="modal-body">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="cfName">Food or Meal Name *</label>
+            <input type="text" id="cfName" placeholder="e.g., Dining Hall Grilled Salmon Bowl" required />
+          </div>
+          <div class="field">
+            <label for="cfServing">Serving Size *</label>
+            <input type="text" id="cfServing" placeholder="e.g., 1 bowl (400g)" required />
+          </div>
+          <div class="field">
+            <label for="cfCategory">Category</label>
+            <select id="cfCategory">
+              <option value="Custom">Custom</option>
+              <option value="Meals & Bowls">Meals &amp; Bowls</option>
+              <option value="Protein">Protein</option>
+              <option value="Grains & Carbs">Grains &amp; Carbs</option>
+              <option value="Fruits & Veggies">Fruits &amp; Veggies</option>
+              <option value="Healthy Fats">Healthy Fats</option>
+              <option value="Dairy & Drinks">Dairy &amp; Drinks</option>
+              <option value="Ingredients & Sauces">Ingredients &amp; Sauces</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfCalories">Calories (kcal) *</label>
+            <input type="number" id="cfCalories" min="0" max="5000" required />
+          </div>
+          <div class="field">
+            <label for="cfProtein">Protein (g) *</label>
+            <input type="number" id="cfProtein" min="0" max="500" step="0.1" required />
+          </div>
+          <div class="field">
+            <label for="cfCarbs">Carbs (g) *</label>
+            <input type="number" id="cfCarbs" min="0" max="500" step="0.1" required />
+          </div>
+          <div class="field">
+            <label for="cfFat">Fat (g) *</label>
+            <input type="number" id="cfFat" min="0" max="500" step="0.1" required />
+          </div>
+          <div class="field">
+            <label for="cfFiber">Fiber (g)</label>
+            <input type="number" id="cfFiber" min="0" max="200" step="0.1" value="0" />
+          </div>
+        </div>
+
+        <details class="micros-accordion">
+          <summary>Optional: Add Vitamins &amp; Minerals per serving</summary>
+          <div class="form-grid micro-inputs-grid" id="customMicroInputs">
+            <!-- Generated dynamically -->
+          </div>
+        </details>
+
+        <div class="modal-footer">
+          <span></span>
+          <div class="modal-footer-right">
+            <button class="btn btn-secondary" data-close-modal="customFoodModal" type="button">Cancel</button>
+            <button class="btn btn-primary" type="submit">Save Custom Food</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Guided Tutorial Overlay -->
+  <div class="tour-overlay" id="tourOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tour-backdrop" id="tourBackdrop"></div>
+    <div class="tour-card" id="tourCard">
+      <div class="tour-card-top">
+        <span class="tour-step-badge" id="tourStepBadge">Step 1 of 6</span>
+        <button class="icon-btn tour-close-btn" id="tourSkipBtn" type="button" aria-label="Close tutorial">✕</button>
+      </div>
+      <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+      <h2 class="tour-title" id="tourTitle">Welcome to PulseFuel</h2>
+      <p class="tour-desc" id="tourDesc"></p>
+      <div class="tour-tip" id="tourTip" hidden></div>
+      <div class="tour-actions" id="tourActions">
+        <button class="btn btn-ghost btn-sm" id="tourSkipTextBtn" type="button">Skip Tour</button>
+        <div class="tour-nav-btns">
+          <button class="btn btn-secondary btn-sm" id="tourPrevBtn" type="button">Back</button>
+          <button class="btn btn-primary btn-sm" id="tourNextBtn" type="button">Next →</button>
+        </div>
+      </div>
+      <div class="tour-finish-actions" id="tourFinishActions" hidden>
+        <button class="btn btn-secondary btn-sm" id="tourFinishFreshBtn" type="button">Start Fresh</button>
+        <button class="btn btn-primary btn-sm" id="tourFinishSampleBtn" type="button">Load Sample Week &amp; Explore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script defer src="js/foods.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/ui.js"></script>
+</body>
+</html>
